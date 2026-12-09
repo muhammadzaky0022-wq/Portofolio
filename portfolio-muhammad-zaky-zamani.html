@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muhammad Zaky Zamani — Portofolio software engineer</title>
+<meta name="description" content="Portofolio Muhammad Zaky Zamani, fotografer dan videografer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050409; --fg:#f4f2ee; --muted:#9b97a8; --line:rgba(255,255,255,.16);
+  --violet:#5b17f2; --violet2:#9a6bff; --grey:#cfcfd2;
+  --display:'Syne',system-ui,sans-serif; --body:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-weight:300;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--violet);color:#fff}
+section{position:relative;padding:14vh 6vw;overflow:hidden}
+.mono{font-family:var(--display);text-transform:uppercase;letter-spacing:.08em;font-size:.72rem}
+.title{font-family:var(--display);font-weight:600;line-height:.95;letter-spacing:-.03em;font-size:clamp(3rem,10vw,9rem)}
+.grad{background:linear-gradient(180deg,var(--violet2),var(--violet) 55%,#1a0646);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* grain */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.07;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+
+/* loader */
+#loader{position:fixed;inset:0;background:#000;z-index:200;display:grid;place-items:center;transition:transform 1s cubic-bezier(.77,0,.18,1)}
+#loader.done{transform:translateY(-100%)}
+#loader .count{font-family:var(--display);font-size:clamp(4rem,14vw,12rem);font-weight:800}
+#loader .bar{position:absolute;bottom:0;left:0;height:4px;background:var(--violet);width:0;transition:width .2s}
+
+/* progress + cursor */
+#progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--violet),var(--violet2));width:0;z-index:100}
+#cursor{position:fixed;top:0;left:0;width:14px;height:14px;border-radius:50%;background:#fff;mix-blend-mode:difference;pointer-events:none;z-index:150;transform:translate(-50%,-50%);transition:width .25s,height .25s}
+#cursor.big{width:70px;height:70px}
+@media (hover:none){#cursor{display:none}}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:22px 6vw;z-index:80;mix-blend-mode:difference}
+nav .logo{font-family:var(--display);font-weight:800;letter-spacing:-.02em}
+nav ul{display:flex;gap:28px;list-style:none}
+nav a{opacity:.8;transition:opacity .2s}nav a:hover{opacity:1}
+@media(max-width:800px){nav ul{display:none}}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(60px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+.mask{display:block;overflow:hidden}
+.mask>span{display:block;transform:translateY(110%);transition:transform 1.1s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.mask.in>span{transform:none}
+
+/* image placeholders: set CONFIG.images in script to use real photos */
+.ph{position:relative;overflow:hidden;background:#15121f;background-size:cover;background-position:center}
+.ph::before{content:"";position:absolute;inset:-20%;background:
+ radial-gradient(circle at 30% 30%,rgba(154,107,255,.55),transparent 45%),
+ radial-gradient(circle at 75% 70%,rgba(91,23,242,.5),transparent 50%),
+ linear-gradient(160deg,#1b1530,#07050d)}
+.ph.has-img::before{display:none}
+.ph::after{content:attr(data-label);position:absolute;left:14px;bottom:12px;font-family:var(--display);font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.ph.has-img::after{display:none}
+.ph .inner{position:absolute;inset:-12% 0;background:inherit;background-size:cover;background-position:center;will-change:transform}
+
+/* HERO */
+#hero{height:140vh;padding:0}
+.hero-stick{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center}
+.hero-bg{position:absolute;inset:-10%;background:
+ radial-gradient(ellipse at 20% 20%,rgba(91,23,242,.35),transparent 55%),
+ radial-gradient(ellipse at 80% 80%,rgba(154,107,255,.18),transparent 50%),#050409}
+.shape{position:absolute;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.02);will-change:transform}
+.hero-title{position:relative;z-index:3;text-align:center;will-change:transform}
+.hero-title h1{font-family:var(--display);font-weight:600;letter-spacing:-.05em;line-height:.85;font-size:clamp(5rem,23vw,24rem);white-space:nowrap}
+.hero-title h1 .l{display:inline-block}
+.hero-photo{position:absolute;z-index:2;right:9vw;top:16vh;width:min(24vw,360px);aspect-ratio:3/4;will-change:transform}
+.hero-photo2{position:absolute;z-index:4;left:7vw;bottom:14vh;width:min(16vw,230px);aspect-ratio:4/5;will-change:transform}
+.hero-meta{position:absolute;z-index:5;left:6vw;right:6vw;bottom:5vh;display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.hero-meta .name{font-family:var(--display);font-size:clamp(1.2rem,2.4vw,2.2rem)}
+.hero-meta .role{text-align:right;color:var(--muted)}
+.scroll-hint{position:absolute;z-index:5;top:50%;right:2vw;writing-mode:vertical-rl;color:var(--muted)}
+@media(max-width:800px){.hero-photo{width:42vw;right:5vw;top:12vh}.hero-photo2{width:30vw}.scroll-hint{display:none}}
+
+/* MARQUEE */
+.marquee{background:linear-gradient(180deg,var(--violet),#12043a);padding:22px 0;overflow:hidden;white-space:nowrap;position:relative;z-index:5}
+.marquee .track{display:inline-flex;gap:50px;align-items:center;will-change:transform}
+.marquee span{font-family:var(--display);font-weight:800;font-size:clamp(3rem,7vw,6rem);color:#000;text-transform:uppercase;letter-spacing:-.02em}
+.marquee span:nth-child(even){color:#fff}
+.marquee i{width:48px;height:48px;background:#000;border-radius:12px;transform:rotate(18deg);flex:none}
+
+/* BIO */
+#bio{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center;background:var(--grey);color:#0a0a0a}
+#bio .photo{aspect-ratio:3/4;max-width:520px;width:100%}
+#bio .title{margin-bottom:5vh}
+#bio p{font-size:clamp(1rem,1.5vw,1.3rem);max-width:520px;color:#25232c}
+#bio .stats{display:flex;gap:40px;margin-top:5vh}
+#bio .stats b{display:block;font-family:var(--display);font-size:2.6rem;line-height:1}
+#bio .vline{position:absolute;top:0;left:50%;width:2px;height:20vh;background:#000}
+@media(max-width:800px){#bio{grid-template-columns:1fr}}
+
+/* LIST sections */
+.head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:8vh;gap:20px;flex-wrap:wrap}
+.head .no{color:var(--muted)}
+.row{display:grid;grid-template-columns:90px 1.2fr 1.6fr 1fr;gap:24px;padding:34px 0;border-top:1px solid var(--line);align-items:start;transition:padding .4s,background .4s;position:relative}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--violet),#12043a);opacity:0;transition:opacity .4s;z-index:-1}
+.row:hover{padding-left:22px;padding-right:22px}
+.row:hover::before{opacity:.95}
+.row h3{font-family:var(--display);font-weight:600;font-size:clamp(1.2rem,2.2vw,2rem);text-transform:uppercase;line-height:1.05}
+.row .sub{color:var(--muted);font-size:.95rem}
+.row .when{font-family:var(--display);font-size:1.4rem}
+.row .when,.row .tag{text-align:left}
+@media(max-width:800px){.row{grid-template-columns:1fr;gap:8px}}
+
+/* PROJECTS */
+#proyek{background:#0a0812}
+.proj-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:28px}
+.card{position:relative;cursor:none}
+.card .ph{width:100%}
+.card .meta{display:flex;justify-content:space-between;margin-top:14px;align-items:baseline}
+.card h4{font-family:var(--display);font-weight:600;font-size:1.3rem;text-transform:uppercase}
+.card .ph{transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .6s}
+.card:hover .ph{transform:scale(.97);filter:brightness(1.15)}
+.c1{grid-column:1/8;aspect-ratio:16/10}
+.c2{grid-column:9/13;margin-top:18vh;aspect-ratio:3/4}
+.c3{grid-column:2/6;aspect-ratio:4/5}
+.c4{grid-column:7/13;margin-top:10vh;aspect-ratio:16/10}
+.c5{grid-column:1/6;aspect-ratio:1/1}
+.c6{grid-column:7/12;margin-top:14vh;aspect-ratio:4/5}
+.card .ph{height:100%}
+.card{display:flex;flex-direction:column}
+.card .ph{flex:1}
+@media(max-width:800px){.proj-grid{display:block}.card{margin:0 0 40px!important;aspect-ratio:auto!important}.card .ph{aspect-ratio:4/5}}
+
+/* BIG TEXT BAND */
+.band{padding:10vh 0;overflow:hidden;background:#000;border-block:1px solid var(--line)}
+.band .t{white-space:nowrap;font-family:var(--display);font-weight:800;font-size:clamp(5rem,16vw,15rem);letter-spacing:-.05em;line-height:1;will-change:transform;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.55)}
+.band .t b{color:#fff;-webkit-text-stroke:0}
+
+/* CERT */
+.certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.cert{border:1px solid var(--line);border-radius:22px;padding:30px;min-height:240px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .5s,background .5s,border-color .5s}
+.cert:hover{transform:translateY(-10px);background:linear-gradient(180deg,var(--violet),#12043a);border-color:transparent}
+.cert h3{font-family:var(--display);text-transform:uppercase;font-size:1.4rem;line-height:1.1;margin:14px 0 8px}
+.cert p{color:var(--muted)}
+
+/* CONTACT */
+#kontak{min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+#kontak .title{margin-bottom:7vh}
+.clist a{display:flex;justify-content:space-between;align-items:center;padding:26px 0;border-top:1px solid var(--line);font-family:var(--display);font-size:clamp(1.1rem,2.6vw,2.2rem);text-transform:uppercase;transition:padding .4s,background .4s;position:relative}
+.clist a:last-child{border-bottom:1px solid var(--line)}
+.clist a span.arr{transition:transform .4s}
+.clist a:hover{padding:26px 22px;background:linear-gradient(180deg,var(--violet),#12043a)}
+.clist a:hover .arr{transform:translateX(10px) rotate(-45deg)}
+.clist small{font-family:var(--body);font-size:.75rem;color:var(--muted);letter-spacing:.1em}
+footer{display:flex;justify-content:space-between;padding:30px 6vw;color:var(--muted);border-top:1px solid var(--line);flex-wrap:wrap;gap:10px}
+
+@media (prefers-reduced-motion:reduce){
+  .rv,.mask>span{transition:none;transform:none;opacity:1}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<div id="loader"><div class="count">0</div><div class="bar"></div></div>
+<div id="progress"></div>
+<div id="cursor"></div>
+
+<nav>
+  <a href="#hero" class="logo">MZZ®</a>
+  <ul class="mono">
+    <li><a href="#bio">Biografi</a></li>
+    <li><a href="#pendidikan">Pendidikan</a></li>
+    <li><a href="#pengalaman">Pengalaman</a></li>
+    <li><a href="#proyek">Proyek</a></li>
+    <li><a href="#sertifikasi">Sertifikasi</a></li>
+    <li><a href="#kontak">Kontak</a></li>
+  </ul>
+  <span class="mono" id="year">2026</span>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-stick">
+    <div class="hero-bg" data-speed="0.05"></div>
+    <div class="shape" data-speed="-0.12" data-rot="0.02" style="width:34vw;height:34vw;left:-6vw;top:8vh;transform:rotate(18deg)"></div>
+    <div class="shape" data-speed="0.18" data-rot="-0.03" style="width:26vw;height:26vw;right:28vw;top:40vh;transform:rotate(-12deg)"></div>
+    <div class="shape" data-speed="-0.25" data-rot="0.04" style="width:18vw;height:18vw;left:42vw;top:-4vh;transform:rotate(32deg)"></div>
+
+    <div class="hero-photo ph" data-img="hero" data-label="Foto Utama" data-parallax="-0.35"></div>
+    <div class="hero-photo2 ph" data-img="hero2" data-label="Behind the Lens" data-parallax="0.3"></div>
+
+    <div class="hero-title" id="heroTitle">
+      <h1><span class="l">Porto</span><span class="l grad">folio</span></h1>
+    </div>
+
+    <span class="scroll-hint mono">Scroll ↓</span>
+
+    <div class="hero-meta">
+      <div>
+        <div class="name">Muhammad Zaky Zamani</div>
+        <div class="mono" style="color:var(--muted);margin-top:6px">202431134</div>
+      </div>
+      <div class="role mono">Fotografer /<br>Videografer</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee"><div class="track" id="mq1"></div></div>
+
+<!-- BIO -->
+<section id="bio">
+  <div class="vline"></div>
+  <div class="photo ph rv" data-img="bio" data-label="Potret Diri" data-parallax="-0.12"></div>
+  <div>
+    <h2 class="title mask"><span>Biografi</span></h2>
+    <!-- GANTI: isi dengan biodata Anda -->
+    <p class="rv">Hai, saya Muhammad Zaky Zamani, seorang fotografer dan videografer. [Ganti dengan cerita singkat Anda: sejak kapan mulai, apa yang Anda cari lewat kamera, dan gaya visual khas Anda.]</p>
+    <p class="rv" style="margin-top:18px">Saya percaya foto dan video terbaik lahir dari sudut pandang yang sering terlewat.</p>
+    <div class="stats rv">
+      <div><b data-count="5">0</b><span class="mono">Tahun berkarya</span></div>
+      <div><b data-count="40">0</b><span class="mono">Proyek selesai</span></div>
+      <div><b data-count="3">0</b><span class="mono">Penghargaan</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PENDIDIKAN -->
+<section id="pendidikan">
+  <div class="head">
+    <h2 class="title mask"><span>Pendidikan</span></h2>
+    <span class="mono no">/01</span>
+  </div>
+  <!-- GANTI: data pendidikan -->
+  <div class="rows">
+    <div class="row rv"><div class="when">2024</div><h3>S1 Program Studi<br>[Nama Prodi]</h3><div class="sub">[Nama Universitas] — NIM 202431134</div><div class="tag mono">Sedang berjalan</div></div>
+    <div class="row rv"><div class="when">2021</div><h3>SMA / SMK<br>[Jurusan]</h3><div class="sub">[Nama Sekolah]</div><div class="tag mono">Lulus</div></div>
+  </div>
+</section>
+
+<div class="band"><div class="t" id="band1"><b>Lihat</b> dari sudut yang tak diperhatikan — <b>Lihat</b> dari sudut yang tak diperhatikan —</div></div>
+
+<!-- PENGALAMAN -->
+<section id="pengalaman">
+  <div class="head">
+    <h2 class="title mask"><span>Pengalaman</span></h2>
+    <span class="mono no">/02</span>
+  </div>
+  <!-- GANTI: data pengalaman -->
+  <div class="rows">
+    <div class="row rv"><div class="when">2025</div><h3>Videografer</h3><div class="sub">[Nama Perusahaan / Klien] — Liputan acara, video promosi, editing.</div><div class="tag mono">Jan – Mar 2025</div></div>
+    <div class="row rv"><div class="when">2024</div><h3>Fotografer Lepas</h3><div class="sub">[Nama Studio / Klien] — Potret, produk, dan dokumentasi acara.</div><div class="tag mono">2024 – Sekarang</div></div>
+    <div class="row rv"><div class="when">2023</div><h3>Fotografer Magang</h3><div class="sub">[Nama Studio] — Asisten lighting dan pasca produksi.</div><div class="tag mono">Jun – Agu 2023</div></div>
+  </div>
+</section>
+
+<!-- PROYEK -->
+<section id="proyek">
+  <div class="head">
+    <h2 class="title mask"><span>Portofolio <span class="grad">Proyek</span></span></h2>
+    <span class="mono no">/03</span>
+  </div>
+  <!-- GANTI: tambahkan foto di CONFIG.images (proj1..proj6) -->
+  <div class="proj-grid">
+    <div class="card c1 rv" data-parallax-card="-0.06"><div class="ph" data-img="proj1" data-label="Proyek 01"></div><div class="meta"><h4>Judul Proyek 01</h4><span class="mono">Fotografi · 2025</span></div></div>
+    <div class="card c2 rv" data-parallax-card="0.1"><div class="ph" data-img="proj2" data-label="Proyek 02"></div><div class="meta"><h4>Judul Proyek 02</h4><span class="mono">Video · 2025</span></div></div>
+    <div class="card c3 rv" data-parallax-card="-0.08"><div class="ph" data-img="proj3" data-label="Proyek 03"></div><div class="meta"><h4>Judul Proyek 03</h4><span class="mono">Editorial · 2024</span></div></div>
+    <div class="card c4 rv" data-parallax-card="0.07"><div class="ph" data-img="proj4" data-label="Proyek 04"></div><div class="meta"><h4>Judul Proyek 04</h4><span class="mono">Video · 2024</span></div></div>
+    <div class="card c5 rv" data-parallax-card="-0.05"><div class="ph" data-img="proj5" data-label="Proyek 05"></div><div class="meta"><h4>Judul Proyek 05</h4><span class="mono">Produk · 2024</span></div></div>
+    <div class="card c6 rv" data-parallax-card="0.09"><div class="ph" data-img="proj6" data-label="Proyek 06"></div><div class="meta"><h4>Judul Proyek 06</h4><span class="mono">Potret · 2023</span></div></div>
+  </div>
+</section>
+
+<div class="marquee"><div class="track" id="mq2"></div></div>
+
+<!-- SERTIFIKASI -->
+<section id="sertifikasi">
+  <div class="head">
+    <h2 class="title mask"><span>Sertifikasi</span></h2>
+    <span class="mono no">/04</span>
+  </div>
+  <!-- GANTI: data sertifikasi -->
+  <div class="certs">
+    <div class="cert rv"><span class="mono">2025</span><div><h3>[Nama Sertifikat]</h3><p>[Penyelenggara]</p></div></div>
+    <div class="cert rv" style="--d:.1s"><span class="mono">2024</span><div><h3>[Nama Sertifikat]</h3><p>[Penyelenggara]</p></div></div>
+    <div class="cert rv" style="--d:.2s"><span class="mono">2023</span><div><h3>[Nama Sertifikat]</h3><p>[Penyelenggara]</p></div></div>
+  </div>
+</section>
+
+<!-- KONTAK -->
+<section id="kontak">
+  <h2 class="title"><span class="mask"><span>Mari</span></span><span class="mask" style="--d:.1s"><span class="grad">Berkolaborasi</span></span></h2>
+  <!-- GANTI: kontak asli -->
+  <div class="clist">
+    <a href="tel:+620000000000" class="rv"><span>+62 000-0000-0000</span><span class="arr">→</span></a>
+    <a href="mailto:email@contoh.com" class="rv"><span>email@contoh.com</span><span class="arr">→</span></a>
+    <a href="https://instagram.com/" target="_blank" rel="noopener" class="rv"><span>@instagram_anda</span><span class="arr">→</span></a>
+    <a href="#" class="rv"><span>[Kota], Indonesia</span><span class="arr">→</span></a>
+  </div>
+</section>
+
+<footer class="mono"><span>© <span id="y2">2026</span> Muhammad Zaky Zamani</span><a href="#hero">Kembali ke atas ↑</a></footer>
+
+<script>
+/* ============ KONFIGURASI: isi URL / path foto Anda di sini ============ */
+const CONFIG = {
+  images: {
+    hero:  "",  // contoh: "foto/hero.jpg"
+    hero2: "",
+    bio:   "",
+    proj1: "", proj2: "", proj3: "", proj4: "", proj5: "", proj6: ""
+  }
+};
+/* ======================================================================= */
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = (s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySelectorAll(s)];
+
+$('#year').textContent = $('#y2').textContent = new Date().getFullYear();
+
+// Gambar + elemen parallax di dalamnya
+$$('.ph').forEach(el=>{
+  const url = CONFIG.images[el.dataset.img];
+  if(url){
+    el.classList.add('has-img');
+    const inner = document.createElement('div');
+    inner.className='inner';
+    inner.style.backgroundImage=`url("${url}")`;
+    inner.dataset.innerPar = '1';
+    el.appendChild(inner);
+  }
+});
+
+// Marquee
+function buildMarquee(id,word){
+  const t=$(id); let h='';
+  for(let i=0;i<10;i++) h+=`<span>${word}</span><i></i>`;
+  t.innerHTML=h;
+}
+buildMarquee('#mq1','Proyek'); buildMarquee('#mq2','Fotografi · Video');
+
+// Loader
+(function(){
+  const c=$('#loader .count'), b=$('#loader .bar'); let n=0;
+  const iv=setInterval(()=>{
+    n+=Math.ceil(Math.random()*9); if(n>=100){n=100;clearInterval(iv);
+      setTimeout(()=>{$('#loader').classList.add('done');document.body.classList.add('ready');startReveals();},350);}
+    c.textContent=n; b.style.width=n+'%';
+  },60);
+})();
+
+// Reveal
+let io;
+function startReveals(){
+  io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);
+      $$('[data-count]',e.target).forEach(countUp);
+    }
+  }),{threshold:.15});
+  $$('.rv,.mask').forEach(el=>io.observe(el));
+}
+function countUp(el){
+  const to=+el.dataset.count; let n=0; const step=Math.max(1,Math.round(to/40));
+  const iv=setInterval(()=>{n+=step;if(n>=to){n=to;clearInterval(iv)}el.textContent=n+'+'},35);
+}
+
+// Cursor
+const cur=$('#cursor'); let mx=0,my=0,cx=0,cy=0;
+addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});
+$$('a,.card,.row,.cert').forEach(el=>{
+  el.addEventListener('mouseenter',()=>cur.classList.add('big'));
+  el.addEventListener('mouseleave',()=>cur.classList.remove('big'));
+});
+
+// Parallax loop
+const heroSec=$('#hero'), heroTitle=$('#heroTitle'), shapes=$$('.shape'),
+      heroBg=$('.hero-bg'), heroPhotos=$$('.hero-photo,.hero-photo2'),
+      bands=[['#band1',-1]], mqs=[['#mq1',-1],['#mq2',1]],
+      cards=$$('[data-parallax-card]'), parEls=$$('.ph[data-parallax]'), inners=[];
+let lastY=-1, vel=0;
+
+function frame(){
+  const y=scrollY, vh=innerHeight;
+  vel += ((y-lastY)-vel)*.1; if(lastY<0) vel=0; lastY=y;
+
+  cx+=(mx-cx)*.2; cy+=(my-cy)*.2;
+  cur.style.transform=`translate(${cx}px,${cy}px) translate(-50%,-50%)`;
+
+  $('#progress').style.width=(y/(document.documentElement.scrollHeight-vh)*100)+'%';
+
+  if(!reduce){
+    // HERO
+    const hp=Math.min(1,y/(heroSec.offsetHeight-vh));
+    heroTitle.style.transform=`translateY(${hp*-18}vh) scale(${1+hp*.35})`;
+    heroTitle.style.opacity=1-hp*.85;
+    heroBg.style.transform=`translateY(${y*.05}px) scale(${1+hp*.1})`;
+    shapes.forEach(s=>{
+      const sp=+s.dataset.speed, r=+s.dataset.rot||0;
+      const base=s.style.transform.match(/rotate\(([-\d.]+)deg\)/);
+      const b=base?+base[1]:0;
+      s.style.transform=`translateY(${y*sp*-1}px) rotate(${b+y*r*0.1}deg)`;
+    });
+    heroPhotos.forEach(p=>{
+      const sp=+p.dataset.parallax;
+      p.style.transform=`translateY(${y*sp}px) rotate(${hp*(sp<0?4:-5)}deg)`;
+    });
+
+    // Marquee: bergerak sesuai scroll
+    mqs.forEach(([id,dir])=>{
+      const t=$(id); const off=(y*.35*dir)%(t.scrollWidth/2);
+      t.style.transform=`translateX(${dir<0?-off:off-t.scrollWidth/2}px)`;
+    });
+    bands.forEach(([id,dir])=>{
+      const t=$(id), r=t.parentElement.getBoundingClientRect();
+      t.style.transform=`translateX(${(r.top-vh/2)*.9*dir}px) skewX(${Math.max(-12,Math.min(12,vel*-.4))}deg)`;
+    });
+
+    // Kartu proyek
+    cards.forEach(c=>{
+      const r=c.getBoundingClientRect(); if(r.bottom<-200||r.top>vh+200) return;
+      const d=(r.top+r.height/2-vh/2)*+c.dataset.parallaxCard;
+      c.style.setProperty('--py',d+'px');
+      c.style.translate=`0 ${d}px`;
+    });
+    // Foto dalam bingkai: gerak berlawanan
+    parEls.forEach(el=>{
+      if(el.classList.contains('hero-photo')||el.classList.contains('hero-photo2')) return;
+      const r=el.getBoundingClientRect(); if(r.bottom<0||r.top>vh) return;
+      const d=(r.top+r.height/2-vh/2)*+el.dataset.parallax;
+      el.style.translate=`0 ${d}px`;
+    });
+    $$('.inner').forEach(i=>{
+      const r=i.parentElement.getBoundingClientRect(); if(r.bottom<0||r.top>vh) return;
+      i.style.transform=`translateY(${(r.top+r.height/2-vh/2)*-.08}px) scale(1.08)`;
+    });
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+// Efek 3D tilt halus pada kartu
+$$('.card .ph').forEach(el=>{
+  if(reduce) return;
+  el.addEventListener('mousemove',e=>{
+    const r=el.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+    el.style.transform=`perspective(900px) rotateY(${x*8}deg) rotateX(${y*-8}deg) scale(.98)`;
+  });
+  el.addEventListener('mouseleave',()=>el.style.transform='');
+});
+</script>
+</body>
+</html>
