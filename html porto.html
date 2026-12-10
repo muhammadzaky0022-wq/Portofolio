@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muhammad Zaky Zamani — Portofolio</title>
+<meta name="description" content="Portofolio Muhammad Zaky Zamani, mahasiswa Institut Teknologi PLN.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Archivo+Black&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0d0f14; --paper:#1f232c; --yellow:#e3d3a0; --pink:#d6a5b5; --blue:#93b3d8; --green:#9fc7b0; --orange:#dcaa8d; --white:#ebe8e0;
+  --b:4px solid var(--ink); --sh:8px 8px 0 var(--ink); --sh-s:5px 5px 0 var(--ink);
+  --display:'Archivo Black',Impact,sans-serif; --body:'Space Grotesk',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--paper);color:var(--white);font-family:var(--body);font-weight:500;line-height:1.5;overflow-x:hidden;
+  background-image:radial-gradient(rgba(255,255,255,.07) 1.2px,transparent 1.2px);background-size:26px 26px;background-attachment:fixed}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--yellow);color:var(--ink)}
+section{position:relative;padding:12vh 5vw;overflow:hidden}
+h1,h2,h3,h4{font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:.95}
+.sec-title{font-size:clamp(2.6rem,9vw,8rem);display:inline-block;background:var(--yellow);border:var(--b);box-shadow:var(--sh);padding:.08em .25em;transform:rotate(-1.5deg);margin-bottom:7vh}
+.card,.edu,.item,.skill,.link,.stat,.tag,.photo-card,.sec-title,.badge,nav,.cert-card{color:var(--ink)}
+.tag{display:inline-block;border:3px solid var(--ink);background:var(--white);padding:4px 12px;font-weight:700;font-size:.85rem;text-transform:uppercase;box-shadow:3px 3px 0 var(--ink)}
+
+/* progress */
+#progress{position:fixed;top:0;left:0;height:8px;background:var(--pink);border-bottom:3px solid var(--ink);width:0;z-index:200}
+
+/* nav */
+nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:150;background:var(--white);border:var(--b);box-shadow:var(--sh-s);display:flex;align-items:stretch;max-width:calc(100vw - 20px)}
+nav .navlinks{display:flex}
+nav a{padding:10px 16px;font-weight:700;text-transform:uppercase;font-size:.8rem;border-right:3px solid var(--ink);white-space:nowrap;transition:background .15s;display:flex;align-items:center}
+nav .navlinks a:last-child{border-right:0}
+nav a.cta{background:var(--pink)}
+nav a:hover{background:var(--yellow)}
+nav a.logo{font-family:var(--display);background:var(--ink);color:var(--yellow)}
+nav .burger{display:none;background:var(--yellow);border:0;border-left:3px solid var(--ink);padding:0 16px;font-family:var(--display);font-size:.8rem;text-transform:uppercase;color:var(--ink);cursor:pointer;align-items:center;gap:8px}
+nav .burger i{display:block;width:20px;height:14px;position:relative}
+nav .burger i::before,nav .burger i::after,nav .burger i b{content:"";position:absolute;left:0;right:0;height:3px;background:var(--ink);transition:transform .25s,opacity .2s,top .25s}
+nav .burger i::before{top:0}nav .burger i b{top:5.5px}nav .burger i::after{top:11px}
+nav.open .burger i::before{top:5.5px;transform:rotate(45deg)}
+nav.open .burger i::after{top:5.5px;transform:rotate(-45deg)}
+nav.open .burger i b{opacity:0}
+@media(max-width:900px){
+  nav{left:10px;right:10px;top:10px;transform:none;max-width:none;justify-content:space-between;flex-wrap:wrap}
+  nav a.logo{font-size:1.1rem;padding:10px 18px}
+  nav .burger{display:flex;margin-left:auto}
+  nav .navlinks{display:none;flex-direction:column;width:100%;border-top:3px solid var(--ink)}
+  nav.open .navlinks{display:flex}
+  nav .navlinks a{border-right:0;border-bottom:3px solid var(--ink);padding:14px 18px;font-size:.9rem}
+  nav .navlinks a:last-child{border-bottom:0}
+  nav .navlinks a:focus-visible,nav .burger:focus-visible{outline:3px solid var(--blue);outline-offset:-5px}
+}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(50px) rotate(var(--r,0deg));transition:opacity .6s,transform .7s cubic-bezier(.2,1.3,.4,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:rotate(var(--r,0deg))}
+
+/* HERO */
+#hero{min-height:112vh;padding-top:18vh;background:#262c3a;border-bottom:var(--b)}
+.big{font-family:var(--display);text-transform:uppercase;line-height:.86;letter-spacing:-.03em;font-size:clamp(2.2rem,8.4vw,9rem);white-space:nowrap;position:relative;z-index:3;-webkit-text-stroke:clamp(1.5px,.25vw,3px) var(--ink);paint-order:stroke fill;text-shadow:clamp(3px,.6vw,8px) clamp(3px,.6vw,8px) 0 #4b5878;max-width:100%}
+.big.l1{color:var(--white)}
+.big.l2{color:var(--yellow)}
+.hero-kicker{display:inline-block;background:var(--pink);margin-bottom:2vh;transform:rotate(-2deg);font-family:var(--display);font-size:clamp(.85rem,1.5vw,1.1rem);letter-spacing:.08em}
+.hero-sub{position:relative;z-index:4;margin-top:4vh;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.hero-sub .tag:nth-child(1){background:var(--green)}
+.hero-sub .tag:nth-child(2){background:var(--pink)}
+.hero-sub .tag:nth-child(3){background:var(--yellow)}
+.photo-card{position:absolute;z-index:2;right:5vw;top:27vh;width:min(23vw,320px);background:var(--white);border:var(--b);box-shadow:var(--sh);padding:12px 12px 44px;--r:5deg;transform:rotate(5deg)}
+.photo-card .pic{aspect-ratio:3/4;border:3px solid var(--ink);background:var(--pink);display:grid;place-items:center;font-family:var(--display);font-size:5rem;background-size:cover;background-position:center}
+.photo-card figcaption{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-weight:700;text-transform:uppercase;font-size:.85rem}
+.sticker{position:absolute;z-index:1;border:var(--b);box-shadow:var(--sh-s)}
+.s-circle{width:min(15vw,180px);aspect-ratio:1;border-radius:50%;background:var(--orange)}
+.s-square{width:min(12vw,150px);aspect-ratio:1;background:var(--green);transform:rotate(14deg)}
+.s-tri{width:0;height:0;border:0;box-shadow:none;border-left:min(7vw,90px) solid transparent;border-right:min(7vw,90px) solid transparent;border-bottom:min(12vw,150px) solid var(--pink);filter:drop-shadow(5px 5px 0 var(--ink))}
+.badge{position:absolute;z-index:5;right:4vw;bottom:3vh;width:min(14vw,150px);aspect-ratio:1;display:grid;place-items:center;text-align:center;background:var(--yellow);border:var(--b);border-radius:50%;box-shadow:var(--sh-s);font-family:var(--display);text-transform:uppercase;font-size:clamp(.8rem,1.5vw,1.2rem);line-height:1;animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.scroll{position:absolute;bottom:3vh;left:5vw;z-index:5;font-weight:700;text-transform:uppercase;background:var(--yellow);color:var(--ink);border:3px solid var(--ink);padding:8px 16px;animation:bounce 1.2s infinite}
+@keyframes bounce{50%{transform:translateY(8px)}}
+@media(max-width:1024px){
+  section{padding:11vh 5vw}
+  #hero{min-height:100svh}
+  .photo-card{width:34vw;top:40vh}
+  .scroll{display:none}
+  .badge{width:16vw;left:5vw;right:auto;bottom:5vh}
+}
+@media(max-width:800px){
+  html{-webkit-text-size-adjust:100%}
+  #hero{min-height:100svh;padding-top:15vh;padding-bottom:10vh}
+  .big{font-size:12.5vw}
+  .big.l2{white-space:normal}
+  .hero-sub .tag{font-size:.75rem;padding:3px 9px}
+  .photo-card{position:relative;top:auto;right:auto;width:52vw;margin:6vh 0 0 auto}
+  .badge{left:5vw;right:auto;bottom:10vh;width:30vw}
+  .s-circle{width:28vw;top:46vh!important}
+  .s-square{width:20vw;left:60vw!important;top:10vh!important}
+  .s-tri{display:none}
+  .scroll{display:none}
+  .sec-title{font-size:clamp(2rem,12vw,4rem);box-shadow:5px 5px 0 var(--ink);margin-bottom:5vh}
+  :root{--sh:5px 5px 0 var(--ink);--sh-s:3px 3px 0 var(--ink)}
+  .card:hover,.skill:hover,.item:hover,.edu:hover,.project-card:hover{transform:none}
+  .link{padding:16px 18px}
+  .link .arr{width:44px;height:44px}
+  .item p{font-size:.95rem}
+  .skill{min-height:190px}
+  .skill .num{font-size:3.4rem}
+  .marquee span{font-size:1.4rem}
+  #kontak{min-height:auto}
+}
+@media(max-width:380px){
+  .stats{gap:10px}.stat{padding:8px 12px}.stat b{font-size:1.8rem}
+}
+@media(min-width:1800px){
+  section{padding-left:8vw;padding-right:8vw}
+  .about,.exp,.stack,.skills,.projects,.links{max-width:1500px;margin-inline:auto}
+}
+
+/* MARQUEE */
+.marquee{background:var(--ink);color:var(--yellow);border-bottom:var(--b);overflow:hidden;white-space:nowrap;padding:14px 0;position:relative;z-index:6}
+.marquee .track{display:inline-flex;gap:36px;will-change:transform}
+.marquee span{font-family:var(--display);font-size:clamp(1.6rem,3.5vw,3rem);text-transform:uppercase}
+.marquee span:nth-child(even){color:var(--pink)}
+.marquee.alt{background:var(--pink);color:var(--ink);border-top:var(--b)}
+.marquee.alt span:nth-child(even){color:var(--white);-webkit-text-stroke:2px var(--ink)}
+
+/* TENTANG */
+#tentang{background:var(--paper)}
+.about{display:grid;grid-template-columns:1.3fr 1fr;gap:5vw;align-items:start}
+.card{background:var(--white);border:var(--b);box-shadow:var(--sh);padding:clamp(20px,3vw,38px);transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translate(-4px,-4px);box-shadow:12px 12px 0 var(--ink)}
+.card.y{background:var(--yellow)}.card.p{background:var(--pink)}.card.g{background:var(--green)}.card.b{background:var(--blue)}.card.o{background:var(--orange)}
+.about .lead{font-size:clamp(1.2rem,2.2vw,1.9rem);line-height:1.35;font-weight:700}
+.about .lead mark{background:var(--pink);padding:0 .2em;border:2px solid var(--ink)}
+.data li{list-style:none;display:flex;flex-direction:column;padding:12px 0;border-bottom:3px dashed var(--ink)}
+.data li:last-child{border:0}
+.data small{font-weight:700;text-transform:uppercase;font-size:.75rem;opacity:.7}
+.data b{font-size:1.15rem}
+.data h3{font-size:2rem;margin-bottom:6px}
+.stats{display:flex;gap:16px;flex-wrap:wrap;margin-top:28px}
+.stat{background:var(--white);border:3px solid var(--ink);box-shadow:var(--sh-s);padding:10px 18px}
+.stat b{font-family:var(--display);font-size:2.4rem;display:block;line-height:1}
+.stat span{font-size:.75rem;text-transform:uppercase;font-weight:700}
+@media(max-width:800px){.about{grid-template-columns:1fr}}
+
+/* PENDIDIKAN */
+#pendidikan{background:#2a3342;border-block:var(--b)}
+.stack{display:grid;gap:28px}
+.edu{display:grid;grid-template-columns:200px 1fr auto;gap:20px;align-items:center;background:var(--white);border:var(--b);box-shadow:var(--sh);padding:24px 30px;transition:transform .2s,box-shadow .2s,background .2s}
+.edu:hover{transform:translate(6px,-6px) rotate(-.6deg);box-shadow:14px 14px 0 var(--ink);background:var(--yellow)}
+.edu .yr{font-family:var(--display);font-size:clamp(1.4rem,2.6vw,2.4rem)}
+.edu h3{font-size:clamp(1.2rem,2.4vw,2.2rem)}
+.edu .tag{background:var(--pink)}
+.edu:nth-child(2) .tag{background:var(--blue)}
+.edu:nth-child(3) .tag{background:var(--orange)}
+.edu:nth-child(4) .tag{background:var(--green)}
+@media(max-width:800px){.edu{grid-template-columns:1fr;gap:8px}}
+
+/* PENGALAMAN */
+#pengalaman{background:var(--paper)}
+.exp{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.exp .col>h3{font-size:clamp(2rem,4vw,3.4rem);margin-bottom:24px;display:inline-block;background:var(--ink);color:var(--yellow);padding:6px 16px;transform:rotate(-2deg)}
+.item{display:flex;gap:16px;align-items:flex-start;background:var(--white);border:var(--b);box-shadow:var(--sh-s);padding:18px 20px;margin-bottom:18px;transition:transform .2s,box-shadow .2s,background .2s}
+.item:hover{transform:translate(-3px,-3px) rotate(.5deg);box-shadow:9px 9px 0 var(--ink);background:var(--yellow)}
+.item .n{flex:none;width:46px;height:46px;border:3px solid var(--ink);background:var(--pink);display:grid;place-items:center;font-family:var(--display);font-size:1.2rem;border-radius:50%}
+.col.org .item .n{background:var(--blue)}
+.item p{font-weight:700;font-size:1.05rem}
+.item small{display:block;font-weight:500;opacity:.7;text-transform:uppercase;font-size:.72rem;margin-top:2px}
+@media(max-width:800px){.exp{grid-template-columns:1fr}}
+
+/* PROYEK */
+#proyek{background:#2a3342;border-block:var(--b)}
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:28px}
+.project-card{overflow:hidden;background:var(--white);border:var(--b);box-shadow:var(--sh);color:var(--ink);transition:transform .2s,box-shadow .2s}
+.project-card:hover{transform:translate(-5px,-5px) rotate(-.4deg);box-shadow:13px 13px 0 var(--ink)}
+.project-visual{display:grid;place-items:center;aspect-ratio:16/9;overflow:hidden;background:#fff;border-bottom:var(--b)}
+.project-visual img{width:100%;height:100%;object-fit:contain}
+.project-info{padding:clamp(20px,3vw,30px)}
+.project-info h3{font-size:clamp(1.3rem,2.4vw,2rem);margin-bottom:12px}
+.project-info p{margin-bottom:18px}
+.project-tags{display:flex;flex-wrap:wrap;gap:10px}
+.project-tags .tag{background:var(--yellow)}
+
+/* KEMAMPUAN */
+#kemampuan{background:#262c3a;border-block:var(--b)}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px}
+.skill{min-height:260px;display:flex;flex-direction:column;justify-content:space-between;background:var(--white);border:var(--b);box-shadow:var(--sh);padding:26px;transition:transform .2s,box-shadow .2s}
+.skill:nth-child(1){background:var(--yellow)}.skill:nth-child(2){background:var(--pink)}.skill:nth-child(3){background:var(--blue)}.skill:nth-child(4){background:var(--green)}
+.skill:hover{transform:translate(-6px,-6px) rotate(-1.5deg);box-shadow:14px 14px 0 var(--ink)}
+.skill .num{font-family:var(--display);font-size:4.5rem;line-height:.8;-webkit-text-stroke:3px var(--ink);color:transparent}
+.skill h3{font-size:clamp(1.2rem,2vw,1.7rem);line-height:1.05}
+
+/* SERTIFIKASI */
+#sertifikasi{background:var(--paper);border-bottom:var(--b)}
+.cert-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:28px}
+.cert-card{display:flex;flex-direction:column;background:var(--white);border:var(--b);box-shadow:var(--sh);transition:transform .2s,box-shadow .2s}
+.cert-card:hover{transform:translate(-5px,-5px) rotate(-.5deg);box-shadow:13px 13px 0 var(--ink)}
+.cert-visual{height:210px;display:grid;place-items:center;overflow:hidden;background:#fff;border-bottom:var(--b)}
+.cert-visual img{width:100%;height:100%;object-fit:contain}
+.cert-info{display:flex;flex:1;flex-direction:column;align-items:flex-start;gap:12px;padding:22px}
+.cert-info h3{font-size:clamp(1.15rem,2vw,1.5rem);line-height:1.05}
+.cert-info p{font-size:.92rem}
+.cert-info .tag{background:var(--yellow);margin-top:auto}
+
+/* KONTAK */
+#kontak{background:#2d2a38;min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+#kontak .sec-title{background:var(--white)}
+.links{display:grid;gap:20px;max-width:1000px}
+.link{display:flex;justify-content:space-between;align-items:center;gap:16px;background:var(--white);border:var(--b);box-shadow:var(--sh);padding:22px 28px;font-family:var(--display);text-transform:uppercase;font-size:clamp(1rem,2.4vw,2rem);transition:transform .12s,box-shadow .12s,background .12s;word-break:break-word}
+.link small{display:block;font-family:var(--body);font-weight:700;font-size:.72rem;opacity:.7}
+.link:hover{background:var(--yellow)}
+.link:active{transform:translate(8px,8px);box-shadow:0 0 0 var(--ink)}
+.link .arr{flex:none;width:56px;height:56px;border:3px solid var(--ink);background:var(--green);display:grid;place-items:center;font-size:1.6rem}
+footer{background:var(--ink);color:var(--white);padding:26px 5vw;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-weight:700;text-transform:uppercase;font-size:.85rem}
+footer a{color:var(--yellow)}
+
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:rotate(var(--r,0deg));transition:none}
+  .badge,.scroll{animation:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<nav id="nav" aria-label="Navigasi utama">
+  <a href="#hero" class="logo">MZZ</a>
+  <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Buka menu"><span>Menu</span><i><b></b></i></button>
+  <div class="navlinks" id="navLinks">
+    <a href="#tentang">Tentang</a>
+    <a href="#pendidikan">Pendidikan</a>
+    <a href="#pengalaman">Pengalaman</a>
+    <a href="#proyek">Proyek</a>
+    <a href="#kemampuan">Kemampuan</a>
+    <a href="#sertifikasi">Sertifikasi</a>
+    <a href="#kontak" class="cta">Kontak</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="sticker s-circle" data-speed="-.25" style="left:-3vw;top:30vh"></div>
+  <div class="sticker s-square" data-speed=".2" data-rot=".05" style="left:38vw;top:12vh"></div>
+  <div class="sticker s-tri" data-speed="-.35" style="right:34vw;bottom:10vh"></div>
+
+  <div class="badge" data-speed=".15"><span>Semester<br>5 ★ ITPLN</span></div>
+
+  <div class="hero-kicker tag">Portofolio</div>
+  <div class="big l1" id="h1">Muhammad</div>
+  <div class="big l2" id="h2">Zaky Zamani</div>
+
+  <div class="hero-sub">
+    <span class="tag">Mahasiswa ITPLN</span>
+    <span class="tag">Semarang · 2006</span>
+    <span class="tag">Jakarta Barat</span>
+  </div>
+
+  <figure class="photo-card" data-speed="-.18">
+    <div class="pic" id="heroPic">MZZ</div>
+    <figcaption>Muhammad Zaky Zamani</figcaption>
+  </figure>
+
+  <div class="scroll">Scroll ↓</div>
+</section>
+
+<div class="marquee"><div class="track" id="mq1"></div></div>
+
+<!-- TENTANG -->
+<section id="tentang">
+  <h2 class="sec-title rv">Tentang Saya</h2>
+  <div class="about">
+    <div>
+      <div class="card y rv" style="--r:-1deg">
+        <p class="lead">Saya merupakan seorang <mark>mahasiswa ITPLN semester 5</mark> yang mampu berkontribusi dengan baik ketika bekerja. Saya juga mempunyai rasa <mark>tanggung jawab</mark> ketika sedang bekerja, serta mampu me-<i>manage</i> waktu dalam bekerja.</p>
+      </div>
+      <div class="stats rv">
+        <div class="stat"><b data-count="5">0</b><span>Semester ditempuh</span></div>
+        <div class="stat"><b data-count="5">0</b><span>Kepanitiaan acara</span></div>
+        <div class="stat"><b data-count="3">0</b><span>Organisasi</span></div>
+      </div>
+    </div>
+    <div class="card g rv data" style="--r:1.5deg;--d:.1s">
+      <h3>Data Diri</h3>
+      <ul>
+        <li><small>Tempat / Tanggal Lahir</small><b>Semarang, 08 Maret 2006</b></li>
+        <li><small>Jenis Kelamin</small><b>Laki-laki</b></li>
+        <li><small>Status</small><b>Belum Menikah</b></li>
+        <li><small>Kewarganegaraan</small><b>Indonesia</b></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PENDIDIKAN -->
+<section id="pendidikan">
+  <h2 class="sec-title rv" style="background:var(--white)">Pendidikan</h2>
+  <div class="stack">
+    <div class="edu rv" data-speed="0"><span class="yr">2024 — Kini</span><h3>Mahasiswa Institut Teknologi PLN</h3><span class="tag">Perguruan Tinggi</span></div>
+    <div class="edu rv" style="--d:.05s"><span class="yr">2022 — 2024</span><h3>SMA Negeri 1 Kota Cirebon</h3><span class="tag">SMA</span></div>
+    <div class="edu rv" style="--d:.1s"><span class="yr">2018 — 2021</span><h3>SMPIQu Al-Bahjah</h3><span class="tag">SMP</span></div>
+    <div class="edu rv" style="--d:.15s"><span class="yr">2011 — 2018</span><h3>SDIQu Al-Bahjah</h3><span class="tag">SD</span></div>
+  </div>
+</section>
+
+<div class="marquee alt"><div class="track" id="mq2"></div></div>
+
+<!-- PENGALAMAN -->
+<section id="pengalaman">
+  <h2 class="sec-title rv">Pengalaman</h2>
+  <div class="exp">
+    <div class="col" data-speed="0">
+      <h3 class="rv">Acara</h3>
+      <div class="item rv"><span class="n">1</span><p>Anggota divisi perlombaan HUT jurusan</p></div>
+      <div class="item rv"><span class="n">2</span><p>Anggota perkap musyawarah besar jurusan</p></div>
+      <div class="item rv"><span class="n">3</span><p>Anggota konsumsi buka bersama HIMDA</p></div>
+      <div class="item rv"><span class="n">4</span><p>Koordinator acara family gathering himpunan daerah</p></div>
+      <div class="item rv"><span class="n">5</span><p>Anggota kesehatan acara 17 Agustus</p></div>
+    </div>
+    <div class="col org" data-speed=".06">
+      <h3 class="rv">Organisasi</h3>
+      <div class="item rv"><span class="n">1</span><p>Anggota OSIS keagamaan SMPIQu Al-Bahjah</p></div>
+      <div class="item rv"><span class="n">2</span><p>Ketua seksi keamanan OSIS SMPIQu Al-Bahjah</p></div>
+      <div class="item rv"><span class="n">3</span><p>Anggota himpunan paguyuban Sunda</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROYEK -->
+<section id="proyek">
+  <h2 class="sec-title rv" style="background:var(--white)">Proyek</h2>
+  <div class="projects">
+    <article class="project-card rv">
+      <a class="project-visual" href="assets/proyek/jaringan-komputer.jpeg" target="_blank" rel="noopener" aria-label="Lihat diagram proyek jaringan komputer">
+        <img src="assets/proyek/jaringan-komputer.jpeg" alt="Diagram jaringan komputer dengan empat VLAN, subnet, switch, router WAN, dan access point">
+      </a>
+      <div class="project-info">
+        <h3>Perancangan Jaringan Komputer</h3>
+        <p>Menyusun topologi dengan pembagian VLAN dan subnet, lalu menghubungkan segmen jaringan melalui router dan WAN.</p>
+        <div class="project-tags"><span class="tag">Jaringan komputer</span><span class="tag">VLAN · Subnet · Routing</span></div>
+      </div>
+    </article>
+    <article class="project-card rv" style="--d:.1s">
+      <a class="project-visual" href="assets/proyek/aplikasi-android-ecomove.jpeg" target="_blank" rel="noopener" aria-label="Lihat tangkapan layar proyek aplikasi Android EcoMove">
+        <img src="assets/proyek/aplikasi-android-ecomove.jpeg" alt="Tampilan login aplikasi Android EcoMove di Android Studio">
+      </a>
+      <div class="project-info">
+        <h3>Pengembangan Aplikasi Android EcoMove</h3>
+        <p>Mengembangkan aplikasi Android EcoMove dengan antarmuka login dan halaman registrasi.</p>
+        <div class="project-tags"><span class="tag">Android development</span><span class="tag">Kotlin · XML · Android Studio</span></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- KEMAMPUAN -->
+<section id="kemampuan">
+  <h2 class="sec-title rv" style="background:var(--white)">Kemampuan</h2>
+  <div class="skills">
+    <div class="skill rv" style="--r:-1deg"><span class="num">01</span><h3>Berkontribusi dengan baik ketika bekerja</h3></div>
+    <div class="skill rv" style="--r:1deg;--d:.08s"><span class="num">02</span><h3>Menjalankan jobdesk yang diberikan</h3></div>
+    <div class="skill rv" style="--r:-.5deg;--d:.16s"><span class="num">03</span><h3>Disiplin waktu dalam berkegiatan</h3></div>
+    <div class="skill rv" style="--r:1.2deg;--d:.24s"><span class="num">04</span><h3>Berkomunikasi dengan orang baru di lingkungan</h3></div>
+  </div>
+</section>
+
+<!-- SERTIFIKASI -->
+<section id="sertifikasi">
+  <h2 class="sec-title rv">Sertifikasi</h2>
+  <div class="cert-grid">
+    <article class="cert-card rv">
+      <a class="cert-visual" href="assets/sertifikat/expotech-ecomove.jpg" target="_blank" rel="noopener" aria-label="Lihat sertifikat Expo Tech ITPLN EcoMove">
+        <img src="assets/sertifikat/expotech-ecomove.jpg" alt="Sertifikat peserta Expo Tech ITPLN 2025/2026, kelompok EcoMove">
+      </a>
+      <div class="cert-info"><span class="tag">12–15 Januari 2026</span><h3>Expo Tech ITPLN — EcoMove</h3><p>Peserta, kelompok EcoMove.</p></div>
+    </article>
+    <article class="cert-card rv" style="--d:.06s">
+      <a class="cert-visual" href="assets/sertifikat/expotech-cayete.jpg" target="_blank" rel="noopener" aria-label="Lihat sertifikat Expo Tech ITPLN Cayete">
+        <img src="assets/sertifikat/expotech-cayete.jpg" alt="Sertifikat peserta Expo Tech ITPLN 2025/2026, kelompok Cayete">
+      </a>
+      <div class="cert-info"><span class="tag">12–15 Januari 2026</span><h3>Expo Tech ITPLN — Cayete</h3><p>Peserta, kelompok Cayete.</p></div>
+    </article>
+    <article class="cert-card rv" style="--d:.12s">
+      <a class="cert-visual" href="assets/sertifikat/expotech-pesan-bayu.jpg" target="_blank" rel="noopener" aria-label="Lihat sertifikat Expo Tech ITPLN Pesan Bayu">
+        <img src="assets/sertifikat/expotech-pesan-bayu.jpg" alt="Sertifikat peserta Expo Tech ITPLN 2025/2026, kelompok Pesan Bayu">
+      </a>
+      <div class="cert-info"><span class="tag">12–15 Januari 2026</span><h3>Expo Tech ITPLN — Pesan Bayu</h3><p>Peserta, kelompok Pesan Bayu.</p></div>
+    </article>
+    <article class="cert-card rv" style="--d:.06s">
+      <a class="cert-visual" href="assets/sertifikat/seminar-nasional-himti-itpln.jpg" target="_blank" rel="noopener" aria-label="Lihat sertifikat Seminar Nasional HIMTI IT PLN">
+        <img src="assets/sertifikat/seminar-nasional-himti-itpln.jpg" alt="Sertifikat penghargaan peserta Seminar Nasional HIMTI IT PLN, 24 Juni 2026">
+      </a>
+      <div class="cert-info"><span class="tag">24 Juni 2026</span><h3>Seminar Nasional HIMTI IT PLN</h3><p>Peserta seminar: Peran Green IT dan Big Data dalam Mendukung Transisi Industri 5.0.</p></div>
+    </article>
+    <article class="cert-card rv" style="--d:.12s">
+      <a class="cert-visual" href="assets/sertifikat/software-architecture-quality.jpg" target="_blank" rel="noopener" aria-label="Lihat sertifikat workshop Software Architecture and Quality">
+        <img src="assets/sertifikat/software-architecture-quality.jpg" alt="Sertifikat peserta Workshop Software Architecture and Quality Laboratory, 27 Oktober 2024">
+      </a>
+      <div class="cert-info"><span class="tag">27 Oktober 2024</span><h3>Software Architecture &amp; Quality</h3><p>Workshop Laboratory: Assembling Harmonies — Creating Music “Let’s Create Music With AI”.</p></div>
+    </article>
+    <article class="cert-card rv" style="--d:.18s">
+      <a class="cert-visual" href="assets/sertifikat/embedded-system-network.jpg" target="_blank" rel="noopener" aria-label="Lihat sertifikat workshop Embedded System and Computer Network">
+        <img src="assets/sertifikat/embedded-system-network.jpg" alt="Sertifikat peserta Workshop Embedded System and Computer Network, 19 Oktober 2025">
+      </a>
+      <div class="cert-info"><span class="tag">19 Oktober 2025</span><h3>Embedded System &amp; Computer Network</h3><p>Workshop: Cloud Security: Fundamentals of Cyber &amp; Cloud Security with Microsoft Azure.</p></div>
+    </article>
+  </div>
+</section>
+
+<!-- KONTAK -->
+<section id="kontak">
+  <h2 class="sec-title rv">Hubungi Saya</h2>
+  <div class="links">
+    <a class="link rv" href="https://wa.me/6282117682193" target="_blank" rel="noopener"><span><small>Telepon / WhatsApp</small>+62 821-1768-2193</span><span class="arr">→</span></a>
+    <a class="link rv" href="mailto:muhammadzaky0022@gmail.com" style="--d:.06s"><span><small>Email</small>muhammadzaky0022@gmail.com</span><span class="arr">→</span></a>
+    <a class="link rv" href="https://instagram.com/zaky.zmn" target="_blank" rel="noopener" style="--d:.12s"><span><small>Instagram</small>@zaky.zmn</span><span class="arr">→</span></a>
+    <div class="link rv" style="--d:.18s"><span><small>Domisili</small>Jakarta Barat</span><span class="arr">★</span></div>
+  </div>
+</section>
+
+<footer><span>© <span id="yr">2026</span> Muhammad Zaky Zamani</span><a href="#hero">Kembali ke atas ↑</a></footer>
+
+<script>
+/* Isi path foto Anda di sini, contoh: "foto/profil.jpg". Kosong = tampil inisial MZZ */
+const CONFIG = { photo: "fotozaky.jpeg" };
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = (s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySelectorAll(s)];
+$('#yr').textContent = new Date().getFullYear();
+
+if(CONFIG.photo){const p=$('#heroPic');p.textContent='';p.style.backgroundImage=`url("${CONFIG.photo}")`;}
+
+function marquee(id,words){const t=$(id);let h='';for(let i=0;i<8;i++)words.forEach(w=>h+=`<span>${w}</span><span>★</span>`);t.innerHTML=h;}
+marquee('#mq1',['Mahasiswa','ITPLN','Disiplin','Bertanggung jawab']);
+marquee('#mq2',['Organisasi','Kepanitiaan','Komunikasi','Kolaborasi']);
+
+// Navbar mobile
+const nav=$('#nav'), burger=$('#burger');
+function setNav(o){nav.classList.toggle('open',o);burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',o?'Tutup menu':'Buka menu');}
+burger.addEventListener('click',()=>setNav(!nav.classList.contains('open')));
+$$('#nav a').forEach(a=>a.addEventListener('click',()=>setNav(false)));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){setNav(false);burger.focus();}});
+addEventListener('resize',()=>{if(innerWidth>900)setNav(false)});
+document.addEventListener('click',e=>{if(!nav.contains(e.target))setNav(false)});
+
+// Reveal + counter
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);
+    $$('[data-count]',e.target).forEach(el=>{const to=+el.dataset.count;let n=0;const iv=setInterval(()=>{n++;el.textContent=n;if(n>=to)clearInterval(iv)},120)});}
+}),{threshold:.15});
+$$('.rv').forEach(el=>io.observe(el));
+
+// Parallax
+const parEls=$$('[data-speed]'), h1=$('#h1'), h2=$('#h2'), mqs=[['#mq1',-1],['#mq2',1]];
+function frame(){
+  const y=scrollY, vh=innerHeight;
+  $('#progress').style.width=(y/(document.documentElement.scrollHeight-vh)*100)+'%';
+  if(!reduce){
+    const vw=innerWidth, lim=vw*(vw<800?.05:.08);
+    h1.style.transform=`translateX(${Math.min(y*.15,lim)}px)`;
+    h2.style.transform=`translateX(${Math.max(y*-.1,-lim*.5)}px)`;
+    parEls.forEach(el=>{
+      const sp=+el.dataset.speed; if(!sp) return;
+      const r=el.getBoundingClientRect(); if(r.bottom<-300||r.top>vh+300) return;
+      const inHero=el.closest('#hero');
+      const d=inHero ? y*sp*-1 : (r.top+r.height/2-vh/2)*sp*-1;
+      el.style.translate=`0 ${d}px`;
+      if(el.dataset.rot) el.style.rotate=`${y*+el.dataset.rot}deg`;
+    });
+    mqs.forEach(([id,dir])=>{
+      const t=$(id),w=t.scrollWidth/2,off=(y*.5)%w;
+      t.style.transform=`translateX(${dir<0?-off:off-w}px)`;
+    });
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
